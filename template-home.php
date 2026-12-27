@@ -12,14 +12,18 @@ $pulse    = vpdl_schemes_pulse_urls();
 $img_base = get_stylesheet_directory_uri() . '/assets/img/';
 $logo_url = $img_base . 'logo.png';
 
+$top_banner_text = 'Serving Homeowners, Landlords & Developers All Over the UK';
+
 $schemes = array(
-	array( 'cat' => 'extension', 'badge' => 'Rear Extension', 'title' => 'Wrap-Around Family Extension', 'desc' => 'Coordinated planning, structural steel, and garden patio delivery.', 'img' => '22.jpg' ),
-	array( 'cat' => 'extension', 'badge' => 'Ground Floor', 'title' => 'Single-Storey Rear Scheme', 'desc' => 'Full bi-fold glazed extension with Building Control coordination.', 'img' => '5.jpg' ),
-	array( 'cat' => 'loft', 'badge' => 'Loft & Roof', 'title' => 'Dormer & Mansard Conversion', 'desc' => 'Structural ridge beams, dormer elevations, and interior layout pack.', 'img' => '3.jpg' ),
+	array( 'cat' => 'extension', 'badge' => 'Rear Extension', 'title' => 'Wrap-Around Family Extension', 'desc' => 'Coordinated planning, structural steelwork, and a finished garden patio.', 'img' => '22.jpg' ),
+	array( 'cat' => 'extension', 'badge' => 'Ground Floor', 'title' => 'Single-Storey Rear Scheme', 'desc' => 'Full bi-fold glazed extension with Building Control sign-off.', 'img' => '5.jpg' ),
+	array( 'cat' => 'loft', 'badge' => 'Loft & Roof', 'title' => 'Dormer & Mansard Conversion', 'desc' => 'Structural ridge beams, dormer elevations, and interior layout plans.', 'img' => '3.jpg' ),
 	array( 'cat' => 'commercial', 'badge' => 'Class MA', 'title' => 'Multi-Unit Brick Conversion', 'desc' => 'Commercial-to-residential Prior Approval and multi-unit delivery.', 'img' => '1.jpg' ),
-	array( 'cat' => 'commercial', 'badge' => 'Mixed Use', 'title' => 'Refurbishment & Roof Upgrade', 'desc' => 'Full envelope redesign with coordinated steel and glazing scope.', 'img' => '2.jpg' ),
-	array( 'cat' => 'extension', 'badge' => 'Full Delivery', 'title' => 'Side Return & Driveway Scheme', 'desc' => 'Measured survey, planning submission, and external works integration.', 'img' => '4.jpg' ),
+	array( 'cat' => 'commercial', 'badge' => 'Mixed Use', 'title' => 'Refurbishment & Roof Upgrade', 'desc' => 'Full exterior redesign with coordinated steel and glazing work.', 'img' => '2.jpg' ),
+	array( 'cat' => 'extension', 'badge' => 'Full Delivery', 'title' => 'Side Return & Driveway Scheme', 'desc' => 'Measured survey, planning submission, and external works coordination.', 'img' => '4.jpg' ),
 );
+
+$whatsapp_expert_url = add_query_arg( 'text', rawurlencode( 'Hi VPDL, I would like to speak to an expert about a construction scheme.' ), $brand['whatsapp'] );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -33,9 +37,9 @@ $schemes = array(
 
 	<div class="sch-topbar">
 		<div class="sch-wrap sch-topbar-inner">
-			<span><?php echo esc_html( $brand['host'] ); ?> · <?php echo esc_html( $brand['vat_note'] ); ?></span>
+			<span><?php echo esc_html( $top_banner_text ); ?></span>
 			<span>
-				<a href="<?php echo esc_url( $brand['whatsapp'] ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp: <?php echo esc_html( $brand['phone'] ); ?></a>
+				<a href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp: <?php echo esc_html( $brand['phone'] ); ?></a>
 				·
 				<a href="mailto:<?php echo esc_attr( $brand['email'] ); ?>"><?php echo esc_html( $brand['email'] ); ?></a>
 			</span>
@@ -48,14 +52,14 @@ $schemes = array(
 				<?php if ( has_custom_logo() ) : ?>
 					<?php the_custom_logo(); ?>
 				<?php else : ?>
-					<img src="<?php echo esc_url( $logo_url ); ?>" alt="VPDL Logo">
+					<img src="<?php echo esc_url( $logo_url ); ?>" alt="VPDL Construction Schemes Logo">
 				<?php endif; ?>
 				<span class="sch-brand-tag"><?php echo esc_html( $brand['code'] ); ?></span>
 			</a>
 			<div class="sch-actions">
-				<a class="sch-btn sch-btn-ghost" href="<?php echo esc_url( $pulse['expert'] ); ?>">Speak to Expert</a>
+				<a class="sch-btn sch-btn-ghost" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">Speak to an Expert</a>
 				<a class="sch-btn sch-btn-ghost" href="<?php echo esc_url( $pulse['contact'] ); ?>">Contact Us</a>
-				<a class="sch-btn sch-btn-primary" id="schHeaderEstimateBtn" href="<?php echo esc_url( $pulse['estimate'] ); ?>">Estimate in 60s</a>
+				<a class="sch-btn sch-btn-primary" id="schHeaderEstimateBtn" href="<?php echo esc_url( $pulse['estimate'] ); ?>">Create Your Budget Estimate</a>
 			</div>
 		</div>
 	</header>
@@ -63,17 +67,17 @@ $schemes = array(
 	<main>
 		<!-- Section 1: Full-Width Visual Hero -->
 		<section class="sch-hero">
-			<img class="sch-hero-bg" src="<?php echo esc_url( $img_base . '11.jpg' ); ?>" alt="VPDL Construction Schemes">
+			<img class="sch-hero-bg" src="<?php echo esc_url( $img_base . '11.jpg' ); ?>" alt="VPDL UK Residential and Commercial Construction Schemes">
 			<div class="sch-hero-overlay" aria-hidden="true"></div>
 			<div class="sch-wrap">
 				<div class="sch-hero-content">
-					<span class="sch-kicker">Construction Schemes &amp; Delivery · <?php echo esc_html( $brand['vat_note'] ); ?></span>
-					<h1>Coordinated UK residential &amp; commercial schemes.</h1>
-					<p class="sch-lead">From feasibility and planning through structural calculations and build delivery — unified in your Pulse customer dashboard.</p>
+					<span class="sch-kicker">Construction Schemes &amp; Delivery · All Over the UK</span>
+					<h1>Well-planned UK residential &amp; commercial schemes.</h1>
+					<p class="sch-lead">From early checks and planning through structural calculations and build delivery, everything is kept together in your Pulse account.</p>
 					<div class="sch-actions">
-						<a class="sch-btn sch-btn-primary" href="<?php echo esc_url( $pulse['expert'] ); ?>">Speak to Expert</a>
-						<a class="sch-btn sch-btn-purple" id="schHeroEstimateBtn" href="<?php echo esc_url( $pulse['estimate'] ); ?>">Estimate in 60s</a>
-						<a class="sch-btn sch-btn-outline-light" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard</a>
+						<a class="sch-btn sch-btn-primary" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">Speak to an Expert</a>
+						<a class="sch-btn sch-btn-purple" id="schHeroEstimateBtn" href="<?php echo esc_url( $pulse['estimate'] ); ?>">Create Your Budget Estimate</a>
+						<a class="sch-btn sch-btn-outline-light" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs</a>
 					</div>
 				</div>
 			</div>
@@ -84,7 +88,7 @@ $schemes = array(
 			<div class="sch-wrap">
 				<div class="sch-section-head">
 					<h2>Delivered &amp; Active Schemes</h2>
-					<p>Filter our representative projects by category to explore delivery scopes and open a 60-second estimate in Pulse.</p>
+					<p>Filter our recent projects by type to explore how we work and create your budget estimate online.</p>
 				</div>
 
 				<div class="sch-filter-bar" role="group" aria-label="Filter schemes">
@@ -98,7 +102,7 @@ $schemes = array(
 					<?php foreach ( $schemes as $item ) : ?>
 						<article class="sch-card" data-category="<?php echo esc_attr( $item['cat'] ); ?>">
 							<div class="sch-card-media">
-								<img src="<?php echo esc_url( $img_base . $item['img'] ); ?>" alt="<?php echo esc_attr( $item['title'] ); ?>">
+								<img src="<?php echo esc_url( $img_base . $item['img'] ); ?>" alt="<?php echo esc_attr( $item['title'] . ' — UK ' . $item['badge'] ); ?>">
 								<span class="sch-card-badge"><?php echo esc_html( $item['badge'] ); ?></span>
 							</div>
 							<div class="sch-card-body">
@@ -117,13 +121,13 @@ $schemes = array(
 			<div class="sch-wrap">
 				<div class="sch-cta-band">
 					<div>
-						<span class="sch-kicker">Pulse Customer Portal</span>
-						<h2>Read &amp; download your scheme estimate.</h2>
-						<p>Log in to Pulse to view quotes and PDF packs, or contact <?php echo esc_html( $brand['email'] ); ?> / WhatsApp <?php echo esc_html( $brand['phone'] ); ?>.</p>
+						<span class="sch-kicker">Start Your Project</span>
+						<h2>View &amp; download your scheme estimate.</h2>
+						<p>Get started online below, or reach our team at <?php echo esc_html( $brand['email'] ); ?> and WhatsApp <?php echo esc_html( $brand['phone'] ); ?>.</p>
 					</div>
 					<div class="sch-actions">
-						<a class="sch-btn sch-btn-primary" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard ↗</a>
-						<a class="sch-btn sch-btn-outline-light" href="<?php echo esc_url( $brand['whatsapp'] ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
+						<a class="sch-btn sch-btn-primary" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs ↗</a>
+						<a class="sch-btn sch-btn-outline-light" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
 					</div>
 				</div>
 			</div>
@@ -132,11 +136,11 @@ $schemes = array(
 
 	<footer class="sch-footer">
 		<div class="sch-wrap sch-topbar-inner">
-			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> VPDL · <?php echo esc_html( $brand['host'] ); ?> · Registered in England · <?php echo esc_html( $brand['vat_note'] ); ?></span>
+			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> VPDL · <?php echo esc_html( $brand['host'] ); ?> · Registered in England · All Over the UK</span>
 			<span class="sch-footer-links">
-				<a href="<?php echo esc_url( $brand['main_site'] ); ?>">Main Site</a>
+				<a href="<?php echo esc_url( $pulse['estimate'] ); ?>">Create Your Budget Estimate</a>
 				·
-				<a href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard</a>
+				<a href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs</a>
 				·
 				<a href="mailto:<?php echo esc_attr( $brand['email'] ); ?>"><?php echo esc_html( $brand['email'] ); ?></a>
 			</span>
